@@ -1,6 +1,6 @@
 Please see Section 3 of the technical report at binderfilter.org for more information.
 
-This project can be broken up into three distinct parts: the kernel code, the middleware, and the interactive code. The Kernel code includes the hook of Android's existing Binder Kernel driver and our modification code which intercepts and processes Android IPC messages. The middleware allows user space code to communicate with our kernel module through system calls and lives on the Android device itself. Finally, the interactive part of the project provides some interface for a user to use BinderFilter. In this project, that's through the command line. Picky, an Android application which has all the functionality of the command-line tools, in addition to a simple, usable user interface, can be found at https://github.com/dxwu/picky. 
+This project can be broken up into three distinct parts: the kernel code, the middleware, and the interactive code. The Kernel code includes the hook of Android's existing Binder Kernel driver and our modification code which intercepts and processes Android IPC messages. The middleware allows user space code to communicate with our kernel module through system calls and lives on the Android device itself. Finally, the interactive part of the project provides some interface for a user to use BinderFilter. In this project, that's through the command line. Picky, an Android application which has all the functionality of the command-line tools, in addition to a simple, usable user interface, can be found at https://github.com/BinderFilter/picky. 
 
 # The Kernel Module
 
@@ -13,7 +13,7 @@ BinderFilter applies all current policy rules to every Binder IPC message before
 
 # The Middleware
 
-To facilitate user space - kernel space communication, a small module must be placed on the Android device to let programs NOT on the device to talk to the kernel module. In [Picky](https://github.com/dxwu/picky), the Android NDK provides JNI functionality that lets Android applications call C++ middleware that can in turn use C system calls into the kernel layer. With the command line tools in this project, the middleware must be cross-compiled for Android and moved onto a privileged location within the device to be executed.
+To facilitate user space - kernel space communication, a small module must be placed on the Android device to let programs NOT on the device to talk to the kernel module. In [Picky](https://github.com/BinderFilter/picky), the Android NDK provides JNI functionality that lets Android applications call C++ middleware that can in turn use C system calls into the kernel layer. With the command line tools in this project, the middleware must be cross-compiled for Android and moved onto a privileged location within the device to be executed.
 
 # The Interactive Interface
 
